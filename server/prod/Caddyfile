@@ -1,0 +1,10 @@
+{
+    email bryan@eramoto.com
+    log {
+        format console
+    }
+}
+
+app.domain.com {
+    reverse_proxy app:2000
+}

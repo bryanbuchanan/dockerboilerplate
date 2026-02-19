@@ -1,0 +1,11 @@
+{
+	"name": "app",
+	"type": "module",
+	"scripts": {
+		"dev": "node --watch app.mjs",
+		"prod": "node app.mjs"
+	},
+	"dependencies": {
+		"express": "^5"
+	}
+}

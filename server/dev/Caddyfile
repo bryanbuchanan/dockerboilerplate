@@ -1,0 +1,13 @@
+{
+    debug
+    log {
+        format console
+        level DEBUG
+    }
+    
+}
+
+localhost {
+    tls internal
+    reverse_proxy app:2000
+}

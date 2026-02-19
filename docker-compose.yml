@@ -1,0 +1,25 @@
+services:
+    
+    app:
+        build: ./app
+        command: npm run ${ENV}
+        restart: unless-stopped
+        container_name: app
+        env_file:
+            - ./.env
+        volumes:
+            - ./app:/app/app # local:container
+            - /app/app/node_modules # Exclude
+            - /app/app/dist # Exclude
+
+    server:
+        build: ./server
+        restart: unless-stopped
+        container_name: server
+        env_file:
+            - ./.env
+        ports:
+            - 80:80
+            - 443:443
+        volumes:
+            - ./server/${ENV}:/etc/caddy
